@@ -1,0 +1,107 @@
+# 环境变量 - 必须忽略，防止泄露 API 密钥
+.env
+.env.local
+.env.*.local
+
+# 数据目录
+data/
+uploads/
+chroma_db/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Streamlit
+.streamlit/
+
+# 日志
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# 上传的文件
+uploads/*.*
+
+# 测试覆盖率
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# 模型文件和缓存
+models/
+.cache/
+*.pkl
+*.pickle
+*.h5
+*.pb
+
+# PaddleOCR
+paddleocr/
+
+# Portable build (contains embedded Python, should not be in Git)
+portable-build/python/
+portable-build/backend/__pycache__/
+portable-build/frontend/__pycache__/
+
+# 部署相关
+nginx/ssl/
+nginx/logs/
+backup_*.tar.gz
+ai-stock-agent.tar.gz
+
+# Docker
+.dockerignore

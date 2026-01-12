@@ -1,0 +1,91 @@
+# AI Stock Agent - Docker Compose 配置 (Windows Server 版本)
+# 使用方式: docker-compose -f docker-compose.windows.yml up -d
+
+version: '3.8'
+
+services:
+  # ==================== 后端 API 服务 ====================
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final
+    container_name: ai-stock-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DATABASE_URL=sqlite:///data/stock_agent.db
+      - VECTOR_DB_PATH=C:\app\data\chroma_db
+    env_file:
+      - .env
+    volumes:
+      - ./data:C:/app/data
+      - ./uploads:C:/app/uploads
+      - ./logs:C:/app/logs
+    command: >
+      sh -c "python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --workers 2"
+    networks:
+      - ai-stock-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ==================== 前端 Streamlit 服务 ====================
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final
+    container_name: ai-stock-frontend
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+    env_file:
+      - .env
+    volumes:
+      - ./data:C:/app/data
+      - ./uploads:C:/app/uploads
+      - ./.streamlit:C:/app/.streamlit
+    command: >
+      streamlit run frontend/streamlit_app.py --server.address=0.0.0.0 --server.port=8501
+    depends_on:
+      - backend
+    networks:
+      - ai-stock-network
+
+  # ==================== Nginx 反向代理 ====================
+  nginx:
+    image: nginx:alpine
+    container_name: ai-stock-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:C:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:C:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:C:/etc/nginx/ssl:ro
+      - ./nginx/logs:C:/var/log/nginx
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - ai-stock-network
+
+# ==================== 网络配置 ====================
+networks:
+  ai-stock-network:
+    driver: nat  # Windows 使用 NAT 网络
+
+# ==================== 数据卷配置 ====================
+volumes:
+  data:
+  uploads:
+  logs:

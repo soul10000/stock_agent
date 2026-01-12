@@ -1,0 +1,35 @@
+# AI Stock Agent - Systemd 服务配置
+# 安装方式:
+#   1. 复制到 /etc/systemd/system/ai-stock-agent.service
+#   2. 运行: systemctl daemon-reload
+#   3. 运行: systemctl enable ai-stock-agent
+#   4. 运行: systemctl start ai-stock-agent
+
+[Unit]
+Description=AI Stock Agent - AI股票智能分析系统
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/ai-stock-agent
+ExecStart=/usr/local/bin/docker-compose up -d
+ExecStop=/usr/local/bin/docker-compose down
+ExecReload=/usr/local/bin/docker-compose restart
+TimeoutStartSec=300
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=10
+
+# 日志
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ai-stock-agent
+
+# 安全设置
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

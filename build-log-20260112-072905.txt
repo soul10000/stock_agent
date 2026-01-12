@@ -1,0 +1,48 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20260112072905
+用户名: DESKTOP-R8CRH4N\Asus
+RunAs 用户: DESKTOP-R8CRH4N\Asus
+配置名称: 
+计算机: DESKTOP-R8CRH4N (Microsoft Windows NT 10.0.19043.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+进程 ID: 11088
+PSVersion: 5.1.19041.1237
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.1237
+BuildVersion: 10.0.19041.1237
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+已启动脚本，输出文件为 build-log-20260112-072905.txt
+==============================================
+   AI Stock Agent - Build Started
+==============================================
+Log file: build-log-20260112-072905.txt
+
+Project directory: C:\Users\Asus\AGYY\stock_agent
+Output directory: C:\Users\Asus\AGYY\stock_agent\portable-build
+
+Removing existing build directory...
+
+==========================================
+Step 1: Download Python Embedded
+==========================================
+Downloading Python Embedded...
+This may take a few minutes...
+Download completed
+Extracting Python...
+Python extracted
+python.exe verified
+Configuring Python paths...
+Python paths configured
+
+==========================================
+Step 2: Install Python Dependencies
+==========================================
+Testing Python...
+Python 3.10.11
+Python test OK
+Downloading get-pip.py...
